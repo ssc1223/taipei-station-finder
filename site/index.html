@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>台北地下街 找店帶路</title>
+  <meta name="description" content="台北地下街 Y 區找店與文字帶路（個人用，資料未經實地驗證）">
+  <meta name="theme-color" content="#1f4e79">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="地下街帶路">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1 id="title">台北地下街 找店帶路</h1>
+    <p id="disclaimer" class="disclaimer" role="note">資料來自網路公開來源，未經實地驗證，可能已異動。</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="h-start">
+      <h2 id="h-start">1. 我在哪</h2>
+      <select id="start" aria-label="起點"></select>
+    </section>
+
+    <section id="result" aria-labelledby="h-route">
+      <h2 id="h-route">2. 路線</h2>
+      <div id="target-card"></div>
+      <div id="route" aria-live="polite"></div>
+      <div class="sch-wrap" aria-label="示意圖（自繪簡化，非實際比例）">
+        <svg id="schematic" role="img" aria-label="台北地下街主通道示意圖"></svg>
+      </div>
+      <p class="fine">示意圖為自繪簡化線條，非實際比例或平面圖。</p>
+    </section>
+
+    <section aria-labelledby="h-list">
+      <h2 id="h-list">3. 要去哪家店 <span id="count" class="count"></span></h2>
+      <input id="q" type="search" placeholder="搜尋店名或店號，例：木棉花、57" autocomplete="off" aria-label="搜尋店家">
+      <div id="chips" class="chips" role="group" aria-label="分類"></div>
+      <ul id="list" class="list"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p id="stats"></p>
+    <p>資料來源：</p>
+    <ul id="sources"></ul>
+    <p><a id="report-general" target="_blank" rel="noopener" href="#">回報錯誤（開 GitHub issue）</a></p>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
