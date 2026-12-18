@@ -1,0 +1,35 @@
+{
+  "id": "zhanqian-z",
+  "name": "站前地下街（Z 區）",
+  "short": "Z 區",
+  "lengthMeters": 343,
+  "directions": {
+    "west": "往重慶南路（北門）方向",
+    "east": "往捷運台北車站（M 區）方向"
+  },
+  "sides": {
+    "north": "北側（單號出口，靠台北車站）",
+    "south": "南側（雙號出口）"
+  },
+  "schematic": {
+    "left": "← 重慶南路／北門",
+    "right": "捷運台北車站 →",
+    "north": "北側（單號）",
+    "south": "南側（雙號）"
+  },
+  "checkedAt": "2026-12-18",
+  "sources": [
+    {
+      "label": "台北站前地下街官網（店家簡介：店號、店名）",
+      "url": "https://sfmm.org.tw/"
+    },
+    {
+      "label": "台北站前地下街官網・地下街資訊圖（店鋪區塊、Z 出口、K 區連通道位置）",
+      "url": "https://sfmm.org.tw/wp-content/uploads/2026/04/mapbig.jpg"
+    },
+    {
+      "label": "維基百科・站前地下街（出入口地面位置、全長 343 公尺、與捷運台北車站連通）",
+      "url": "https://zh.wikipedia.org/zh-tw/%E7%AB%99%E5%89%8D%E5%9C%B0%E4%B8%8B%E8%A1%97"
+    }
+  ]
+}

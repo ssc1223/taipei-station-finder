@@ -1,0 +1,80 @@
+{
+  "nodes": [
+    {
+      "id": "mhub",
+      "type": "segment",
+      "label": "捷運台北車站 B1 地下商場（M 區）",
+      "x": 0,
+      "exits": [],
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E8%BB%8A%E7%AB%99%E5%9C%B0%E4%B8%8B%E5%95%86%E5%A0%B4",
+      "checkedAt": "2026-12-18",
+      "note": "M 區內部通道未細分，整區視為一個節點"
+    },
+    {
+      "id": "M3",
+      "type": "exit",
+      "label": "M3 出口",
+      "side": null,
+      "ground": "天成大飯店",
+      "segment": "mhub",
+      "x": 0,
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E8%BB%8A%E7%AB%99%E5%9C%B0%E4%B8%8B%E5%95%86%E5%A0%B4",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "M4",
+      "type": "exit",
+      "label": "M4 出口",
+      "side": null,
+      "ground": "台鐵／高鐵 南三門",
+      "segment": "mhub",
+      "x": 0,
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E8%BB%8A%E7%AB%99%E5%9C%B0%E4%B8%8B%E5%95%86%E5%A0%B4",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "M5",
+      "type": "exit",
+      "label": "M5 出口",
+      "side": null,
+      "ground": "站前廣場",
+      "segment": "mhub",
+      "x": 0,
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E8%BB%8A%E7%AB%99%E5%9C%B0%E4%B8%8B%E5%95%86%E5%A0%B4",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "M6",
+      "type": "exit",
+      "label": "M6 出口",
+      "side": null,
+      "ground": "台北凱撒大飯店",
+      "segment": "mhub",
+      "x": 0,
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E8%BB%8A%E7%AB%99%E5%9C%B0%E4%B8%8B%E5%95%86%E5%A0%B4",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "M7",
+      "type": "exit",
+      "label": "M7 出口",
+      "side": null,
+      "ground": "中山北路",
+      "segment": "mhub",
+      "x": 0,
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E8%BB%8A%E7%AB%99%E5%9C%B0%E4%B8%8B%E5%95%86%E5%A0%B4",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "M8",
+      "type": "exit",
+      "label": "M8 出口",
+      "side": null,
+      "ground": "公園路",
+      "segment": "mhub",
+      "x": 0,
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E8%BB%8A%E7%AB%99%E5%9C%B0%E4%B8%8B%E5%95%86%E5%A0%B4",
+      "checkedAt": "2026-12-18"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "note": "跨區轉乘節點與通道。via 為 from→to 方向的走法、viaReverse 為反方向；distance 為粗估；confidence 為 low 者表示連通點有公開來源，但站內實際動線未經確認，畫面會標示「轉乘處待確認」。",
+  "checkedAt": "2026-12-18",
+  "nodes": [
+    {
+      "id": "x-tra-b1",
+      "type": "transfer",
+      "label": "台鐵／高鐵台北車站 B1 大廳（非付費區）",
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18"
+    }
+  ],
+  "edges": [
+    {
+      "from": "seg02",
+      "to": "x-tra-b1",
+      "distance": 100,
+      "kind": "transfer",
+      "confidence": "low",
+      "via": "在 Y3／Y4 一帶，走 Y4 旁的地下連通道往「台鐵／高鐵 北一門」方向，進入台鐵／高鐵台北車站 B1 大廳",
+      "viaReverse": "從台鐵／高鐵台北車站 B1 大廳往北，依「北一門」「台北地下街／Y4」指標走地下連通道，進入台北地下街（Y 區）Y3／Y4 一帶",
+      "evidence": "維基百科・台北地下街：Y4 出入口「台鐵、高鐵北一門（地下連通）」；南側連通口通往台鐵、高鐵站區",
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97"
+    },
+    {
+      "from": "x-tra-b1",
+      "to": "mhub",
+      "distance": 100,
+      "kind": "transfer",
+      "confidence": "low",
+      "via": "穿過台鐵 B1 大廳往南（忠孝西路方向），依「捷運台北車站」指標進入捷運台北車站 B1 地下商場（M 區）",
+      "viaReverse": "從 M 區往北，依「台鐵／高鐵」指標進入台鐵／高鐵台北車站 B1 大廳",
+      "evidence": "維基百科・台北車站地下商場：M 區「北側與臺鐵、高鐵台北車站地下一樓連通」",
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E8%BB%8A%E7%AB%99%E5%9C%B0%E4%B8%8B%E5%95%86%E5%A0%B4"
+    },
+    {
+      "from": "x-tra-b1",
+      "to": "zseg01",
+      "distance": 160,
+      "kind": "transfer",
+      "confidence": "low",
+      "via": "穿過台鐵 B1 大廳往南，經南門一帶進入 K 區地下街（東森廣場），再走 K 區往「站前地下街」的連通道，進入站前地下街（Z 區）東端一帶",
+      "viaReverse": "從站前地下街東端一帶走往「K 區地下街」的連通道，穿過 K 區往北，依「台鐵／高鐵」指標進入台鐵／高鐵台北車站 B1 大廳",
+      "evidence": "維基百科・台北車站K區地下街：K1–K8 通往台鐵／高鐵南門，B1 與站前地下街連通；站前地下街官網資訊圖標示 K 區地下街連通道",
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E8%BB%8A%E7%AB%99K%E5%8D%80%E5%9C%B0%E4%B8%8B%E8%A1%97"
+    },
+    {
+      "from": "mhub",
+      "to": "zseg01",
+      "distance": 50,
+      "kind": "transfer",
+      "confidence": "medium",
+      "via": "在 M 區往西走到底，依「站前地下街」指標進入站前地下街（Z 區）東端（六號廣場一帶）",
+      "viaReverse": "從站前地下街（Z 區）東端（六號廣場一帶）往東，依「捷運台北車站」指標進入捷運台北車站 B1 地下商場（M 區）",
+      "evidence": "維基百科・台北車站地下商場：M 區「西側與站前地下街連通」；站前地下街官網資訊圖東端即為連通口",
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E8%BB%8A%E7%AB%99%E5%9C%B0%E4%B8%8B%E5%95%86%E5%A0%B4"
+    }
+  ]
+}

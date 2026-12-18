@@ -1,6 +1,7 @@
 {
   "id": "taipei-mall-y",
   "name": "台北地下街（Y 區）",
+  "short": "Y 區",
   "lengthMeters": 825,
   "directions": {
     "west": "往北門方向",
@@ -30,5 +31,11 @@
       "url": "http://www.taipeimall.com.tw/qa/home/traffic"
     }
   ],
-  "issueRepo": "ssc1223/taipei-station-finder"
+  "issueRepo": "ssc1223/taipei-station-finder",
+  "schematic": {
+    "left": "← 北門",
+    "right": "台北車站 →",
+    "north": "北側（單號）",
+    "south": "南側（雙號）"
+  }
 }

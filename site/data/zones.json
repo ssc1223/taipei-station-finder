@@ -1,0 +1,7 @@
+{
+  "title": "北車地下街 找店帶路（Y 區・Z 區）",
+  "disclaimer": "資料來自網路公開來源，未經實地驗證，可能已異動。涵蓋台北地下街（Y 區）、站前地下街（Z 區），以及兩區之間經台北車站 B1 的轉乘路段；距離、店家位置與跨區動線多為推估，請以現場指標為準。",
+  "issueRepo": "ssc1223/taipei-station-finder",
+  "zones": ["taipei-mall-y", "zhanqian-z", "taipei-station-m"],
+  "transfers": "transfers.json"
+}

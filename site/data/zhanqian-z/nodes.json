@@ -1,0 +1,208 @@
+{
+  "nodes": [
+    {
+      "id": "zseg01",
+      "type": "segment",
+      "label": "六號廣場一帶（東端，往捷運台北車站 M 區／K 區）",
+      "x": 20,
+      "exits": [
+        "Z2"
+      ],
+      "sourceUrl": "https://sfmm.org.tw/wp-content/uploads/2026/04/mapbig.jpg",
+      "checkedAt": "2026-12-18",
+      "note": "x 為自東端（捷運台北車站側）起算的估計距離（公尺），依官網地下街資訊圖比例與全長 343 公尺推估"
+    },
+    {
+      "id": "Z2",
+      "type": "exit",
+      "label": "Z2 出口",
+      "side": "south",
+      "ground": "南陽街、新光三越台北站前店、台北凱撒大飯店",
+      "segment": "zseg01",
+      "x": 25,
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E7%AB%99%E5%89%8D%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "zseg02",
+      "type": "segment",
+      "label": "五號廣場一帶（K 區連通道旁）",
+      "x": 71,
+      "exits": [],
+      "sourceUrl": "https://sfmm.org.tw/wp-content/uploads/2026/04/mapbig.jpg",
+      "checkedAt": "2026-12-18",
+      "note": "x 為自東端（捷運台北車站側）起算的估計距離（公尺），依官網地下街資訊圖比例與全長 343 公尺推估"
+    },
+    {
+      "id": "zseg03",
+      "type": "segment",
+      "label": "Z1／Z4／四號廣場一帶（館前路口）",
+      "x": 125,
+      "exits": [
+        "Z1",
+        "Z4"
+      ],
+      "sourceUrl": "https://sfmm.org.tw/wp-content/uploads/2026/04/mapbig.jpg",
+      "checkedAt": "2026-12-18",
+      "note": "x 為自東端（捷運台北車站側）起算的估計距離（公尺），依官網地下街資訊圖比例與全長 343 公尺推估"
+    },
+    {
+      "id": "Z1",
+      "type": "exit",
+      "label": "Z1 出口",
+      "side": "north",
+      "ground": "承德路、機場捷運台北車站、台鐵／高鐵",
+      "segment": "zseg03",
+      "x": 113,
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E7%AB%99%E5%89%8D%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "Z4",
+      "type": "exit",
+      "label": "Z4 出口",
+      "side": "south",
+      "ground": "館前路、新光三越台北站前店、國立台灣博物館",
+      "segment": "zseg03",
+      "x": 124,
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E7%AB%99%E5%89%8D%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "zseg04",
+      "type": "segment",
+      "label": "Z3／Z6／三號廣場一帶（館前路以西）",
+      "x": 182,
+      "exits": [
+        "Z3",
+        "Z6"
+      ],
+      "sourceUrl": "https://sfmm.org.tw/wp-content/uploads/2026/04/mapbig.jpg",
+      "checkedAt": "2026-12-18",
+      "note": "x 為自東端（捷運台北車站側）起算的估計距離（公尺），依官網地下街資訊圖比例與全長 343 公尺推估"
+    },
+    {
+      "id": "Z3",
+      "type": "exit",
+      "label": "Z3 出口",
+      "side": "north",
+      "ground": "館前路",
+      "segment": "zseg04",
+      "x": 178,
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E7%AB%99%E5%89%8D%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "Z6",
+      "type": "exit",
+      "label": "Z6 出口",
+      "side": "south",
+      "ground": "館前路、國立台灣博物館",
+      "segment": "zseg04",
+      "x": 184,
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E7%AB%99%E5%89%8D%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "zseg05",
+      "type": "segment",
+      "label": "Z5／二號廣場一帶（台北府城古蹟特區）",
+      "x": 234,
+      "exits": [
+        "Z5"
+      ],
+      "sourceUrl": "https://sfmm.org.tw/wp-content/uploads/2026/04/mapbig.jpg",
+      "checkedAt": "2026-12-18",
+      "note": "x 為自東端（捷運台北車站側）起算的估計距離（公尺），依官網地下街資訊圖比例與全長 343 公尺推估"
+    },
+    {
+      "id": "Z5",
+      "type": "exit",
+      "label": "Z5 出口",
+      "side": "north",
+      "ground": "重慶北路",
+      "segment": "zseg05",
+      "x": 237,
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E7%AB%99%E5%89%8D%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "zseg06",
+      "type": "segment",
+      "label": "Z7／Z8／一號廣場一帶（懷寧街）",
+      "x": 282,
+      "exits": [
+        "Z7",
+        "Z8"
+      ],
+      "sourceUrl": "https://sfmm.org.tw/wp-content/uploads/2026/04/mapbig.jpg",
+      "checkedAt": "2026-12-18",
+      "note": "x 為自東端（捷運台北車站側）起算的估計距離（公尺），依官網地下街資訊圖比例與全長 343 公尺推估"
+    },
+    {
+      "id": "Z7",
+      "type": "exit",
+      "label": "Z7 出口",
+      "side": "north",
+      "ground": "重慶北路、機場捷運",
+      "segment": "zseg06",
+      "x": 296,
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E7%AB%99%E5%89%8D%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "Z8",
+      "type": "exit",
+      "label": "Z8 出口",
+      "side": "south",
+      "ground": "懷寧街、台北廣場大廈",
+      "segment": "zseg06",
+      "x": 276,
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E7%AB%99%E5%89%8D%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "zseg07",
+      "type": "segment",
+      "label": "Z9／Z10 一帶（西端，重慶南路）",
+      "x": 330,
+      "exits": [
+        "Z9",
+        "Z10"
+      ],
+      "sourceUrl": "https://sfmm.org.tw/wp-content/uploads/2026/04/mapbig.jpg",
+      "checkedAt": "2026-12-18",
+      "note": "x 為自東端（捷運台北車站側）起算的估計距離（公尺），依官網地下街資訊圖比例與全長 343 公尺推估"
+    },
+    {
+      "id": "Z9",
+      "type": "exit",
+      "label": "Z9 出口",
+      "side": "north",
+      "ground": "重慶北路、機場捷運、三井倉庫、鐵道部",
+      "segment": "zseg07",
+      "x": 333,
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E7%AB%99%E5%89%8D%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "Z10",
+      "type": "exit",
+      "label": "Z10 出口",
+      "side": "south",
+      "ground": "重慶南路、台北郵局、撫台街洋樓、北門",
+      "segment": "zseg07",
+      "x": 333,
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E7%AB%99%E5%89%8D%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "c-k-zone",
+      "type": "connector",
+      "label": "K 區地下街（東森廣場台北車站）",
+      "sourceUrl": "https://sfmm.org.tw/wp-content/uploads/2026/04/mapbig.jpg",
+      "checkedAt": "2026-12-18",
+      "note": "官網地下街資訊圖在北側標示三處「K區地下街連通道」"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "edges": [
+    {
+      "from": "M3",
+      "to": "mhub",
+      "distance": 40,
+      "kind": "stairs",
+      "note": "出入口樓梯＋M 區內步行（距離為粗估）"
+    },
+    {
+      "from": "M4",
+      "to": "mhub",
+      "distance": 40,
+      "kind": "stairs",
+      "note": "出入口樓梯＋M 區內步行（距離為粗估）"
+    },
+    {
+      "from": "M5",
+      "to": "mhub",
+      "distance": 40,
+      "kind": "stairs",
+      "note": "出入口樓梯＋M 區內步行（距離為粗估）"
+    },
+    {
+      "from": "M6",
+      "to": "mhub",
+      "distance": 40,
+      "kind": "stairs",
+      "note": "出入口樓梯＋M 區內步行（距離為粗估）"
+    },
+    {
+      "from": "M7",
+      "to": "mhub",
+      "distance": 40,
+      "kind": "stairs",
+      "note": "出入口樓梯＋M 區內步行（距離為粗估）"
+    },
+    {
+      "from": "M8",
+      "to": "mhub",
+      "distance": 40,
+      "kind": "stairs",
+      "note": "出入口樓梯＋M 區內步行（距離為粗估）"
+    }
+  ]
+}

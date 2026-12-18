@@ -1,0 +1,137 @@
+{
+  "edges": [
+    {
+      "from": "Z1",
+      "to": "zseg03",
+      "distance": 10,
+      "kind": "stairs",
+      "note": "出入口樓梯／通道"
+    },
+    {
+      "from": "Z2",
+      "to": "zseg01",
+      "distance": 10,
+      "kind": "stairs",
+      "note": "出入口樓梯／通道"
+    },
+    {
+      "from": "Z3",
+      "to": "zseg04",
+      "distance": 10,
+      "kind": "stairs",
+      "note": "出入口樓梯／通道"
+    },
+    {
+      "from": "Z4",
+      "to": "zseg03",
+      "distance": 10,
+      "kind": "stairs",
+      "note": "出入口樓梯／通道"
+    },
+    {
+      "from": "Z5",
+      "to": "zseg05",
+      "distance": 10,
+      "kind": "stairs",
+      "note": "出入口樓梯／通道"
+    },
+    {
+      "from": "Z6",
+      "to": "zseg04",
+      "distance": 10,
+      "kind": "stairs",
+      "note": "出入口樓梯／通道"
+    },
+    {
+      "from": "Z7",
+      "to": "zseg06",
+      "distance": 10,
+      "kind": "stairs",
+      "note": "出入口樓梯／通道"
+    },
+    {
+      "from": "Z8",
+      "to": "zseg06",
+      "distance": 10,
+      "kind": "stairs",
+      "note": "出入口樓梯／通道"
+    },
+    {
+      "from": "Z9",
+      "to": "zseg07",
+      "distance": 10,
+      "kind": "stairs",
+      "note": "出入口樓梯／通道"
+    },
+    {
+      "from": "Z10",
+      "to": "zseg07",
+      "distance": 10,
+      "kind": "stairs",
+      "note": "出入口樓梯／通道"
+    },
+    {
+      "from": "zseg01",
+      "to": "zseg02",
+      "distance": 51,
+      "kind": "corridor",
+      "note": "主通道（距離為估計）"
+    },
+    {
+      "from": "zseg02",
+      "to": "zseg03",
+      "distance": 54,
+      "kind": "corridor",
+      "note": "主通道（距離為估計）"
+    },
+    {
+      "from": "zseg03",
+      "to": "zseg04",
+      "distance": 57,
+      "kind": "corridor",
+      "note": "主通道（距離為估計）"
+    },
+    {
+      "from": "zseg04",
+      "to": "zseg05",
+      "distance": 52,
+      "kind": "corridor",
+      "note": "主通道（距離為估計）"
+    },
+    {
+      "from": "zseg05",
+      "to": "zseg06",
+      "distance": 48,
+      "kind": "corridor",
+      "note": "主通道（距離為估計）"
+    },
+    {
+      "from": "zseg06",
+      "to": "zseg07",
+      "distance": 48,
+      "kind": "corridor",
+      "note": "主通道（距離為估計）"
+    },
+    {
+      "from": "c-k-zone",
+      "to": "zseg01",
+      "distance": 30,
+      "kind": "connector",
+      "note": "K 區地下街連通道（距離為估計）"
+    },
+    {
+      "from": "c-k-zone",
+      "to": "zseg02",
+      "distance": 30,
+      "kind": "connector",
+      "note": "K 區地下街連通道（距離為估計）"
+    },
+    {
+      "from": "c-k-zone",
+      "to": "zseg03",
+      "distance": 30,
+      "kind": "connector",
+      "note": "K 區地下街連通道（距離為估計）"
+    }
+  ]
+}

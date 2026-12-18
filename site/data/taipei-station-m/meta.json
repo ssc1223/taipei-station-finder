@@ -1,0 +1,19 @@
+{
+  "id": "taipei-station-m",
+  "name": "台北車站地下商場（M 區，捷運台北車站 B1）",
+  "short": "M 區",
+  "lengthMeters": 0,
+  "schematic": null,
+  "checkedAt": "2026-12-18",
+  "note": "本區只收錄單一節點（不細分內部通道），目前只為了收錄香帥蛋糕台北車站門市。",
+  "sources": [
+    {
+      "label": "維基百科・台北車站地下商場（M 區範圍、M3–M8 出口、與台鐵 B1／站前地下街／K 區連通）",
+      "url": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E8%BB%8A%E7%AB%99%E5%9C%B0%E4%B8%8B%E5%95%86%E5%A0%B4"
+    },
+    {
+      "label": "香帥蛋糕官網・門市位置資訊（台北車站門市：忠孝西路一段49號B1）",
+      "url": "https://www.scake.com.tw/product_list/125_132"
+    }
+  ]
+}

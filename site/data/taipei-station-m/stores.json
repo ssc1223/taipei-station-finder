@@ -1,0 +1,21 @@
+{
+  "stores": [
+    {
+      "id": "m001",
+      "name": "香帥蛋糕（台北車站門市）",
+      "category": "美食",
+      "categoryInferred": true,
+      "zone": "甜點",
+      "unitCode": "—",
+      "unitNumber": null,
+      "segment": "mhub",
+      "nearestExit": "M5",
+      "side": null,
+      "confidence": "low",
+      "positionNote": "官網門市地址為忠孝西路一段49號B1（誠品站前店），與維基「台北車站地下商場」地址相同，可知在 M 區；「近 M5 出口」來自 1111 公司簡介與 2016 年食記，M 區內確切位置未確認（M 區 2026 年部分改由 atre 經營，請以現場為準）",
+      "sourceUrl": "https://www.scake.com.tw/product_list/125_132",
+      "positionSourceUrl": "https://trade.1111.com.tw/web/scake/",
+      "checkedAt": "2026-12-18"
+    }
+  ]
+}
