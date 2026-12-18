@@ -5,6 +5,8 @@ const DATASET = 'data/taipei-mall-y/';
 const ALL = '全部';
 
 const $ = (sel) => document.querySelector(sel);
+// 搜尋用：忽略大小寫、空白與全形，臺／台視為相同
+const normText = (s) => s.normalize('NFKC').toLowerCase().replace(/臺/g, '台').replace(/\s+/g, '');
 
 async function loadJson(name) {
   const res = await fetch(DATASET + name, { cache: 'no-cache' });
@@ -54,20 +56,73 @@ function main(meta, nodes, edges, stores) {
   const lowCount = stores.filter((s) => s.confidence === 'low').length;
   $('#stats').textContent = `共 ${stores.length} 家店，其中 ${lowCount} 家位置待確認。資料查證日：${meta.checkedAt}`;
 
-  // 起點選單
-  const startSel = $('#start');
-  const group = (label, items) => h('optgroup', { label }, ...items.map(([v, t]) => h('option', { value: v }, t)));
-  const exitOpts = nodes
-    .filter((n) => n.type === 'exit')
-    .sort((a, b) => Number(a.id.replace(/\D/g, '')) - Number(b.id.replace(/\D/g, '')) || a.id.localeCompare(b.id))
-    .map((n) => [n.id, `${n.id}｜${n.ground}`]);
-  startSel.append(
-    h('option', { value: '' }, '請選擇起點'),
-    group('車站連通口', nodes.filter((n) => n.type === 'connector').map((n) => [n.id, n.label])),
-    group('地面出口', exitOpts),
-    group('從某家店出發', stores.map((s) => [`store:${s.id}`, `${s.unitCode}｜${s.name}`])),
-  );
-  startSel.addEventListener('change', update);
+  // 起點：可輸入即時篩選（出口編號、車站、地面位置、店名、店號）
+  const startOpts = [
+    ...nodes.filter((n) => n.type === 'connector').map((n) => ({
+      value: n.id, group: '車站連通口', label: n.label, keys: [n.id], text: n.label,
+    })),
+    ...nodes
+      .filter((n) => n.type === 'exit')
+      .sort((a, b) => Number(a.id.replace(/\D/g, '')) - Number(b.id.replace(/\D/g, '')) || a.id.localeCompare(b.id))
+      .map((n) => ({
+        value: n.id, group: '地面出口', label: `${n.id}｜${n.ground}`, keys: [n.id], text: `${n.id} ${n.label} ${n.ground}`,
+      })),
+    ...stores.map((s) => ({
+      value: `store:${s.id}`, group: '從某家店出發', label: `${s.unitCode}｜${s.name}`,
+      keys: s.unitCode.split('、'), text: `${s.name} ${s.unitCode}`,
+    })),
+  ].map((o) => ({ ...o, keys: o.keys.map(normText), text: normText(o.text) }));
+  const startState = { value: '', query: '' };
+  const startInput = $('#start-q');
+  const startList = $('#start-list');
+
+  function startRank(o, q) {
+    if (o.keys.includes(q)) return 0;
+    if (o.keys.some((k) => k.startsWith(q))) return 1;
+    return o.text.includes(q) ? 2 : -1;
+  }
+
+  function renderStartList() {
+    const q = startState.query;
+    const matches = startOpts
+      .map((o, i) => ({ o, i, r: q ? startRank(o, q) : 2 }))
+      .filter((m) => m.r >= 0)
+      .sort((a, b) => a.r - b.r || a.i - b.i);
+    startList.replaceChildren(
+      ...(q && !matches.length ? [h('li', { class: 'hint' }, '找不到符合的起點，換個關鍵字試試。')] : []),
+      ...matches.map(({ o }) =>
+        h('li', {},
+          h('button', {
+            type: 'button',
+            class: o.value === startState.value ? 'store on' : 'store',
+            onclick: () => chooseStart(o),
+          },
+          h('span', { class: 'store-name' }, o.label),
+          h('span', { class: 'store-meta' }, o.group)),
+        ),
+      ),
+    );
+  }
+
+  function chooseStart(o) {
+    startState.value = o.value;
+    startState.query = '';
+    startInput.value = '';
+    startInput.blur();
+    $('#start-chosen').textContent = `起點：${o.label}（${o.group}）`;
+    startList.replaceChildren();
+    update();
+  }
+
+  startInput.addEventListener('focus', renderStartList);
+  startInput.addEventListener('input', (ev) => { startState.query = normText(ev.target.value); renderStartList(); });
+  startInput.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape') startList.replaceChildren();
+    if (ev.key === 'Enter') {
+      const first = startList.querySelector('button');
+      if (first) { ev.preventDefault(); first.click(); }
+    }
+  });
 
   // 分類
   const cats = [ALL, ...new Set(stores.map((s) => s.category))];
@@ -126,7 +181,7 @@ function main(meta, nodes, edges, stores) {
 
   function update() {
     const target = storeById.get(state.targetId);
-    const startVal = startSel.value;
+    const startVal = startState.value;
     const svg = $('#schematic');
     const out = $('#route');
     if (!target) {
@@ -137,7 +192,7 @@ function main(meta, nodes, edges, stores) {
     }
     $('#target-card').replaceChildren(storeCard(target));
     if (!startVal) {
-      out.replaceChildren(h('p', { class: 'hint' }, '請先在上方選「我在哪」。'));
+      out.replaceChildren(h('p', { class: 'hint' }, '請先在上方輸入並選擇「我在哪」。'));
       renderSchematic(svg, nodes, meta.lengthMeters, { targetSegment: target.segment });
       return;
     }

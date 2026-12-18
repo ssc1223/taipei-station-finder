@@ -22,7 +22,9 @@
   <main>
     <section aria-labelledby="h-start">
       <h2 id="h-start">1. 我在哪</h2>
-      <select id="start" aria-label="起點"></select>
+      <input id="start-q" type="search" placeholder="輸入出口、車站或店名，例：Y13、台北車站、木棉花" autocomplete="off" aria-label="搜尋起點" aria-controls="start-list">
+      <p id="start-chosen" class="start-chosen" aria-live="polite"></p>
+      <ul id="start-list" class="list start-list" aria-label="起點候選"></ul>
     </section>
 
     <section id="result" aria-labelledby="h-route">

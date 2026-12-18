@@ -44,6 +44,10 @@ select, input[type="search"] {
   text-align: left; background: var(--card); border: 1px solid var(--line);
   border-radius: 8px; padding: 10px; margin-bottom: 6px; font-size: 1rem;
 }
+.start-list { max-height: 50vh; overflow-y: auto; margin-top: 6px; -webkit-overflow-scrolling: touch; }
+.start-list:empty { display: none; }
+.start-chosen { margin: 6px 0 0; font-weight: 600; color: #0a7d32; }
+.start-chosen:empty { display: none; }
 .store.on { border-color: var(--route); box-shadow: 0 0 0 2px var(--route) inset; }
 .store-name { font-weight: 600; }
 .store-meta { color: var(--muted); font-size: .85rem; width: 100%; }
