@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>台北地下街 找店帶路</title>
-  <meta name="description" content="台北地下街 Y 區找店與文字帶路（個人用，資料未經實地驗證）">
+  <title>北車地下街 找店帶路</title>
+  <meta name="description" content="台北地下街 Y 區、站前地下街 Z 區找店與跨區文字帶路（個人用，資料未經實地驗證）">
   <meta name="theme-color" content="#1f4e79">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -15,14 +15,14 @@
 </head>
 <body>
   <header>
-    <h1 id="title">台北地下街 找店帶路</h1>
+    <h1 id="title">北車地下街 找店帶路</h1>
     <p id="disclaimer" class="disclaimer" role="note">資料來自網路公開來源，未經實地驗證，可能已異動。</p>
   </header>
 
   <main>
     <section aria-labelledby="h-start">
       <h2 id="h-start">1. 我在哪</h2>
-      <input id="start-q" type="search" placeholder="輸入出口、車站或店名，例：Y13、台北車站、木棉花" autocomplete="off" aria-label="搜尋起點" aria-controls="start-list">
+      <input id="start-q" type="search" placeholder="輸入出口、車站或店名，例：Y13、Z3、M5、木棉花" autocomplete="off" aria-label="搜尋起點" aria-controls="start-list">
       <p id="start-chosen" class="start-chosen" aria-live="polite"></p>
       <ul id="start-list" class="list start-list" aria-label="起點候選"></ul>
     </section>
@@ -31,15 +31,14 @@
       <h2 id="h-route">2. 路線</h2>
       <div id="target-card"></div>
       <div id="route" aria-live="polite"></div>
-      <div class="sch-wrap" aria-label="示意圖（自繪簡化，非實際比例）">
-        <svg id="schematic" role="img" aria-label="台北地下街主通道示意圖"></svg>
-      </div>
+      <div id="schematics" aria-label="示意圖（自繪簡化，非實際比例）"></div>
       <p class="fine">示意圖為自繪簡化線條，非實際比例或平面圖。</p>
     </section>
 
     <section aria-labelledby="h-list">
       <h2 id="h-list">3. 要去哪家店 <span id="count" class="count"></span></h2>
-      <input id="q" type="search" placeholder="搜尋店名或店號，例：木棉花、57" autocomplete="off" aria-label="搜尋店家">
+      <input id="q" type="search" placeholder="搜尋店名或店號，例：香帥、木棉花、17-4" autocomplete="off" aria-label="搜尋店家">
+      <div id="zone-chips" class="chips" role="group" aria-label="所在區"></div>
       <div id="chips" class="chips" role="group" aria-label="分類"></div>
       <ul id="list" class="list"></ul>
     </section>

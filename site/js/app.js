@@ -1,17 +1,48 @@
 import { buildGraph, shortestPath, describeRoute, walkMinutes } from './route.js';
 import { renderSchematic } from './schematic.js';
 
-const DATASET = 'data/taipei-mall-y/';
+// 區域清單與跨區轉乘在 data/zones.json；新增一區只要加資料夾並登記在 zones.json
+const DATA = 'data/';
 const ALL = '全部';
+const SIDE_LABEL = { middle: '南、北走道中間那一排' };
 
 const $ = (sel) => document.querySelector(sel);
 // 搜尋用：忽略大小寫、空白與全形，臺／台視為相同
 const normText = (s) => s.normalize('NFKC').toLowerCase().replace(/臺/g, '台').replace(/\s+/g, '');
 
-async function loadJson(name) {
-  const res = await fetch(DATASET + name, { cache: 'no-cache' });
-  if (!res.ok) throw new Error(`載入 ${DATASET}${name} 失敗：HTTP ${res.status}`);
+async function loadJson(path) {
+  const res = await fetch(DATA + path, { cache: 'no-cache' });
+  if (!res.ok) throw new Error(`載入 ${DATA}${path} 失敗：HTTP ${res.status}`);
   return res.json();
+}
+
+/** 載入所有區域並合併成一份圖；節點與店家都帶 zoneId */
+async function loadAll() {
+  const reg = await loadJson('zones.json');
+  const zoneData = await Promise.all(
+    reg.zones.map(async (id) => {
+      const [meta, n, e, s] = await Promise.all(
+        ['meta.json', 'nodes.json', 'edges.json', 'stores.json'].map((f) => loadJson(`${id}/${f}`)),
+      );
+      return { meta, nodes: n.nodes, edges: e.edges, stores: s.stores };
+    }),
+  );
+  const transfers = await loadJson(reg.transfers);
+  const zones = new Map(zoneData.map((z) => [z.meta.id, z.meta]));
+  const nodes = [
+    ...zoneData.flatMap((z) => z.nodes.map((n) => ({ ...n, zoneId: z.meta.id }))),
+    ...transfers.nodes.map((n) => ({ ...n, zoneId: null })),
+  ];
+  const stores = zoneData.flatMap((z) => z.stores.map((s) => ({ ...s, zoneId: z.meta.id })));
+  const edges = [...zoneData.flatMap((z) => z.edges), ...transfers.edges];
+  for (const [kind, list] of [['節點', nodes], ['店家', stores]]) {
+    const seen = new Set();
+    for (const { id } of list) {
+      if (seen.has(id)) throw new Error(`${kind} id 重複：${id}（各區資料的 id 必須全域唯一）`);
+      seen.add(id);
+    }
+  }
+  return { reg, zones, nodes, edges, stores, transfers };
 }
 
 function h(tag, props = {}, ...children) {
@@ -25,11 +56,12 @@ function h(tag, props = {}, ...children) {
   return node;
 }
 
-function issueUrl(repo, store) {
-  const title = store ? `[資料錯誤] ${store.name}（店號 ${store.unitCode}）` : '[資料錯誤] ';
+function issueUrl(repo, store, zoneName) {
+  const title = store ? `[資料錯誤] ${store.name}（${zoneName}，店號 ${store.unitCode}）` : '[資料錯誤] ';
   const body = store
     ? [
         `店家 id：${store.id}`,
+        `所在區：${zoneName}`,
         `店名：${store.name}`,
         `店號：${store.unitCode}`,
         `目前資料：約在 ${store.nearestExit} 出口一帶，分類「${store.category}」，信心 ${store.confidence}`,
@@ -42,33 +74,47 @@ function issueUrl(repo, store) {
   return `https://github.com/${repo}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
 }
 
-function main(meta, nodes, edges, stores) {
+function main({ reg, zones, nodes, edges, stores, transfers }) {
   const graph = buildGraph(nodes, edges);
-  const state = { category: ALL, query: '', targetId: null };
+  const state = { category: ALL, zone: ALL, query: '', targetId: null };
   const storeById = new Map(stores.map((s) => [s.id, s]));
+  const nodeById = graph.byId;
+  const zoneOrder = [...zones.keys()];
+  const shortOf = (zoneId) => zones.get(zoneId)?.short ?? '';
+  const transferIds = new Set(transfers.edges.flatMap((e) => [e.from, e.to]));
 
-  $('#disclaimer').textContent = meta.disclaimer;
-  $('#title').textContent = `${meta.name} 找店帶路`;
-  $('#report-general').href = issueUrl(meta.issueRepo, null);
+  $('#disclaimer').textContent = reg.disclaimer;
+  $('#title').textContent = reg.title;
+  $('#report-general').href = issueUrl(reg.issueRepo, null);
+  const sourceItems = [
+    ...[...zones.values()].flatMap((m) => m.sources.map((s) => ({ label: `${m.short}｜${s.label}`, url: s.url }))),
+    ...transfers.edges.map((e) => ({ label: `跨區轉乘｜${e.evidence}`, url: e.sourceUrl })),
+  ];
   $('#sources').replaceChildren(
-    ...meta.sources.map((s) => h('li', {}, h('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.label))),
+    ...sourceItems.map((s) => h('li', {}, h('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.label))),
   );
-  const lowCount = stores.filter((s) => s.confidence === 'low').length;
-  $('#stats').textContent = `共 ${stores.length} 家店，其中 ${lowCount} 家位置待確認。資料查證日：${meta.checkedAt}`;
+  const statParts = zoneOrder.map((id) => {
+    const list = stores.filter((s) => s.zoneId === id);
+    const low = list.filter((s) => s.confidence === 'low').length;
+    return `${zones.get(id).name} ${list.length} 家（${low} 家位置待確認）`;
+  });
+  $('#stats').textContent = `${statParts.join('、')}。資料查證日：${zones.get(zoneOrder[0]).checkedAt}`;
 
   // 起點：可輸入即時篩選（出口編號、車站、地面位置、店名、店號）
+  const exitNum = (id) => Number(id.replace(/\D/g, ''));
   const startOpts = [
     ...nodes.filter((n) => n.type === 'connector').map((n) => ({
-      value: n.id, group: '車站連通口', label: n.label, keys: [n.id], text: n.label,
+      value: n.id, group: `車站連通口（${shortOf(n.zoneId)}）`, label: n.label, keys: [n.id], text: n.label,
     })),
     ...nodes
       .filter((n) => n.type === 'exit')
-      .sort((a, b) => Number(a.id.replace(/\D/g, '')) - Number(b.id.replace(/\D/g, '')) || a.id.localeCompare(b.id))
+      .sort((a, b) => zoneOrder.indexOf(a.zoneId) - zoneOrder.indexOf(b.zoneId)
+        || exitNum(a.id) - exitNum(b.id) || a.id.localeCompare(b.id))
       .map((n) => ({
-        value: n.id, group: '地面出口', label: `${n.id}｜${n.ground}`, keys: [n.id], text: `${n.id} ${n.label} ${n.ground}`,
+        value: n.id, group: `${shortOf(n.zoneId)}地面出口`, label: `${n.id}｜${n.ground}`, keys: [n.id], text: `${n.id} ${n.label} ${n.ground}`,
       })),
     ...stores.map((s) => ({
-      value: `store:${s.id}`, group: '從某家店出發', label: `${s.unitCode}｜${s.name}`,
+      value: `store:${s.id}`, group: `${shortOf(s.zoneId)}・從某家店出發`, label: `${s.unitCode}｜${s.name}`,
       keys: s.unitCode.split('、'), text: `${s.name} ${s.unitCode}`,
     })),
   ].map((o) => ({ ...o, keys: o.keys.map(normText), text: normText(o.text) }));
@@ -124,28 +170,32 @@ function main(meta, nodes, edges, stores) {
     }
   });
 
-  // 分類
-  const cats = [ALL, ...new Set(stores.map((s) => s.category))];
-  const chipBox = $('#chips');
-  const renderChips = () =>
-    chipBox.replaceChildren(
-      ...cats.map((c) =>
-        h('button', {
-          type: 'button',
-          class: c === state.category ? 'chip on' : 'chip',
-          'aria-pressed': String(c === state.category),
-          onclick: () => { state.category = c; renderChips(); renderList(); },
-        }, c),
-      ),
-    );
+  // 篩選：所在區＋分類
+  const chipRow = (box, values, key, labelOf) => {
+    const render = () =>
+      box.replaceChildren(
+        ...values.map((v) =>
+          h('button', {
+            type: 'button',
+            class: v === state[key] ? 'chip on' : 'chip',
+            'aria-pressed': String(v === state[key]),
+            onclick: () => { state[key] = v; render(); renderList(); },
+          }, labelOf(v)),
+        ),
+      );
+    render();
+  };
+  chipRow($('#zone-chips'), [ALL, ...zoneOrder], 'zone', (v) => (v === ALL ? '全部區' : zones.get(v).short));
+  chipRow($('#chips'), [ALL, ...new Set(stores.map((s) => s.category))], 'category', (v) => v);
 
-  $('#q').addEventListener('input', (ev) => { state.query = ev.target.value.trim().toLowerCase(); renderList(); });
+  $('#q').addEventListener('input', (ev) => { state.query = normText(ev.target.value); renderList(); });
 
   function renderList() {
     const q = state.query;
     const list = stores.filter((s) =>
+      (state.zone === ALL || s.zoneId === state.zone) &&
       (state.category === ALL || s.category === state.category) &&
-      (!q || s.name.toLowerCase().includes(q) || s.unitCode.toLowerCase().includes(q)),
+      (!q || normText(s.name).includes(q) || normText(s.unitCode).includes(q)),
     );
     $('#count').textContent = `${list.length} 家`;
     $('#list').replaceChildren(
@@ -156,6 +206,7 @@ function main(meta, nodes, edges, stores) {
             class: s.id === state.targetId ? 'store on' : 'store',
             onclick: () => { state.targetId = s.id; renderList(); update(); $('#result').scrollIntoView({ behavior: 'smooth' }); },
           },
+          h('span', { class: 'badge zone' }, shortOf(s.zoneId)),
           h('span', { class: 'store-name' }, s.name),
           h('span', { class: 'store-meta' }, `店號 ${s.unitCode}・${s.category}・近 ${s.nearestExit}`),
           s.confidence === 'low' ? h('span', { class: 'badge low' }, '位置待確認') : null),
@@ -165,35 +216,68 @@ function main(meta, nodes, edges, stores) {
   }
 
   function storeCard(s) {
+    const zoneMeta = zones.get(s.zoneId);
+    const sideText = SIDE_LABEL[s.side] ?? (s.side ? `${zoneMeta.sides[s.side]}那一排` : '左右側未確認');
     return h('div', { class: 'card' },
-      h('h3', {}, s.name),
+      h('h3', {}, h('span', { class: 'badge zone' }, zoneMeta.short), ' ', s.name),
+      h('p', {}, `所在：${zoneMeta.name}`),
       h('p', {}, `店號 ${s.unitCode}｜分類 ${s.category}（由店名推測；官網分區：${s.zone}）`),
-      h('p', {}, `位置：約在 ${nodes.find((n) => n.id === s.segment).label}。左右側未確認。`),
+      h('p', {}, `位置：約在 ${nodeById.get(s.segment).label}。${sideText}。`),
       h('p', { class: s.confidence === 'low' ? 'warn' : '' }, `${s.confidence === 'low' ? '⚠ 位置待確認：' : '位置依據：'}${s.positionNote}`),
       h('p', { class: 'src' },
-        '來源：', h('a', { href: s.sourceUrl, target: '_blank', rel: 'noopener' }, '官網商店導覽'),
+        '來源：', h('a', { href: s.sourceUrl, target: '_blank', rel: 'noopener' }, '店家資料'),
         s.positionSourceUrl ? ' ／ ' : '',
-        s.positionSourceUrl ? h('a', { href: s.positionSourceUrl, target: '_blank', rel: 'noopener' }, '官網廣場規劃圖') : '',
+        s.positionSourceUrl ? h('a', { href: s.positionSourceUrl, target: '_blank', rel: 'noopener' }, '位置依據') : '',
         `（查證日 ${s.checkedAt}）`),
-      h('a', { class: 'report', href: issueUrl(meta.issueRepo, s), target: '_blank', rel: 'noopener' }, '回報這筆資料有錯'),
+      h('a', { class: 'report', href: issueUrl(reg.issueRepo, s, zoneMeta.name), target: '_blank', rel: 'noopener' }, '回報這筆資料有錯'),
     );
   }
+
+  /** 示意圖：有路線時依路線經過的區依序顯示；否則顯示目的地所在區；都沒有就顯示全部有圖的區 */
+  function renderSchematics(zoneIds, highlight) {
+    const box = $('#schematics');
+    const parts = [];
+    zoneIds.forEach((id, idx) => {
+      const meta = zones.get(id);
+      if (idx > 0) parts.push(h('p', { class: 'sch-between' }, '⇅ 換區（見上方步驟【換區】）'));
+      parts.push(h('p', { class: 'sch-caption' }, h('span', { class: 'badge zone' }, meta.short), ` ${meta.name}`));
+      if (!meta.schematic) {
+        parts.push(h('p', { class: 'sch-none' }, `本區未繪示意圖：${meta.note ?? ''}`));
+        return;
+      }
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('role', 'img');
+      svg.setAttribute('aria-label', `${meta.name}主通道示意圖`);
+      renderSchematic(svg, nodes.filter((n) => n.zoneId === id), meta, { ...highlight, transferIds });
+      parts.push(h('div', { class: 'sch-wrap' }, svg));
+    });
+    box.replaceChildren(...parts);
+    // 手機上示意圖要橫向捲動：自動捲到路線、目的地或起點，不用自己找
+    for (const wrap of box.querySelectorAll('.sch-wrap')) {
+      const focus = ['.sch-target', '.sch-route', '.sch-start'].map((sel) => wrap.querySelector(sel)).find(Boolean);
+      if (!focus) continue;
+      const r = focus.getBoundingClientRect();
+      const w = wrap.getBoundingClientRect();
+      wrap.scrollLeft += r.left + r.width / 2 - (w.left + w.width / 2);
+    }
+  }
+
+  const zonesWithMap = zoneOrder.filter((id) => zones.get(id).schematic);
 
   function update() {
     const target = storeById.get(state.targetId);
     const startVal = startState.value;
-    const svg = $('#schematic');
     const out = $('#route');
     if (!target) {
       out.replaceChildren(h('p', { class: 'hint' }, '從下方清單點一家店當目的地。'));
       $('#target-card').replaceChildren();
-      renderSchematic(svg, nodes, meta.lengthMeters, {});
+      renderSchematics(zonesWithMap, {});
       return;
     }
     $('#target-card').replaceChildren(storeCard(target));
     if (!startVal) {
       out.replaceChildren(h('p', { class: 'hint' }, '請先在上方輸入並選擇「我在哪」。'));
-      renderSchematic(svg, nodes, meta.lengthMeters, { targetSegment: target.segment });
+      renderSchematics([target.zoneId], { targetSegment: target.segment });
       return;
     }
     const startStore = startVal.startsWith('store:') ? storeById.get(startVal.slice(6)) : null;
@@ -203,21 +287,24 @@ function main(meta, nodes, edges, stores) {
       out.replaceChildren(h('p', { class: 'warn' }, '找不到路線（資料中的通道沒有連通），請回報。'));
       return;
     }
-    const steps = describeRoute(graph, found.path, meta, target, startStore);
+    const steps = describeRoute(graph, found.path, zones, target, startStore);
+    const crossZone = new Set(found.path.map((id) => nodeById.get(id).zoneId).filter(Boolean)).size > 1;
     out.replaceChildren(
-      h('p', { class: 'summary' }, `估計步行約 ${Math.round(found.distance)} 公尺、${walkMinutes(found.distance)} 分鐘（距離為推估）`),
-      h('ol', { class: 'steps' }, ...steps.map((t) => h('li', {}, t))),
+      h('p', { class: 'summary' },
+        `估計步行約 ${Math.round(found.distance)} 公尺、${walkMinutes(found.distance)} 分鐘（距離為推估）`,
+        crossZone ? '，需跨區' : ''),
+      h('ol', { class: 'steps' }, ...steps.map((t) => h('li', { class: t.startsWith('【換區】') ? 'xfer' : '' }, t))),
     );
-    renderSchematic(svg, nodes, meta.lengthMeters, { path: found.path, startId, targetSegment: target.segment });
+    const routeZones = [...new Set(found.path.map((id) => nodeById.get(id).zoneId).filter(Boolean))];
+    renderSchematics(routeZones, { path: found.path, startId, targetSegment: target.segment });
   }
 
-  renderChips();
   renderList();
   update();
 }
 
-Promise.all([loadJson('meta.json'), loadJson('nodes.json'), loadJson('edges.json'), loadJson('stores.json')])
-  .then(([meta, n, e, s]) => main(meta, n.nodes, e.edges, s.stores))
+loadAll()
+  .then(main)
   .catch((err) => {
     console.error(err);
     $('#route').textContent = `資料載入失敗：${err.message}`;

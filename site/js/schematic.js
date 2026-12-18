@@ -1,4 +1,4 @@
-// 自繪 SVG 示意圖：一條主通道＋出口與段落標示（不依官方平面圖比例）
+// 自繪 SVG 示意圖：每區一條主通道＋出口與段落標示（不依官方平面圖比例）
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const VIEW_W = 1000;
@@ -18,24 +18,26 @@ function el(name, attrs = {}, text = '') {
 /**
  * 繪製示意圖
  * @param {SVGSVGElement} svg
- * @param {object[]} nodes 全部節點
- * @param {number} totalMeters 通道總長
- * @param {{path?: string[], startId?: string, targetSegment?: string}} highlight
+ * @param {object[]} nodes 該區節點
+ * @param {object} meta 該區 meta.json（用 lengthMeters 與 schematic 的方位文字）
+ * @param {{path?: string[], startId?: string, targetSegment?: string, transferIds?: Set<string>}} highlight
  */
-export function renderSchematic(svg, nodes, totalMeters, highlight = {}) {
+export function renderSchematic(svg, nodes, meta, highlight = {}) {
+  const totalMeters = meta.lengthMeters;
+  const labels = meta.schematic;
   svg.replaceChildren();
   svg.setAttribute('viewBox', `0 0 ${VIEW_W} ${VIEW_H}`);
-  // x 由台北車站端起算，往西變大；畫面上西在左、東在右（北朝上）
+  // x 由東端（台北車站側）起算，往西變大；畫面上西在左、東在右（北朝上）
   const toPx = (x) => VIEW_W - PAD_X - (x / totalMeters) * (VIEW_W - PAD_X * 2);
   const segments = nodes.filter((n) => n.type === 'segment');
   const exits = nodes.filter((n) => n.type === 'exit');
   const onPath = new Set(highlight.path || []);
 
   svg.append(
-    el('text', { x: 8, y: 20, class: 'sch-dir' }, '← 北門'),
-    el('text', { x: VIEW_W - 8, y: 20, class: 'sch-dir', 'text-anchor': 'end' }, '台北車站 →'),
-    el('text', { x: 8, y: LINE_Y - EXIT_OFFSET - 22, class: 'sch-side' }, '北側（單號）'),
-    el('text', { x: 8, y: LINE_Y + EXIT_OFFSET + 34, class: 'sch-side' }, '南側（雙號）'),
+    el('text', { x: 8, y: 20, class: 'sch-dir' }, labels.left),
+    el('text', { x: VIEW_W - 8, y: 20, class: 'sch-dir', 'text-anchor': 'end' }, labels.right),
+    el('text', { x: 8, y: LINE_Y - EXIT_OFFSET - 22, class: 'sch-side' }, labels.north),
+    el('text', { x: 8, y: LINE_Y + EXIT_OFFSET + 34, class: 'sch-side' }, labels.south),
     el('line', { x1: toPx(totalMeters), y1: LINE_Y, x2: toPx(0), y2: LINE_Y, class: 'sch-main' }),
   );
 
@@ -66,8 +68,14 @@ export function renderSchematic(svg, nodes, totalMeters, highlight = {}) {
     );
   }
 
-  if (highlight.targetSegment) {
-    const t = segments.find((s) => s.id === highlight.targetSegment);
+  // 換區處（跨區轉乘通道的端點）
+  for (const s of segments.filter((n) => highlight.transferIds?.has(n.id))) {
+    const cls = onPath.has(s.id) ? 'sch-xfer sch-on' : 'sch-xfer';
+    svg.append(el('text', { x: toPx(s.x), y: VIEW_H - 6, class: cls, 'text-anchor': 'middle' }, '⇄ 換區處'));
+  }
+
+  const t = segments.find((s) => s.id === highlight.targetSegment);
+  if (t) {
     svg.append(el('text', { x: toPx(t.x), y: LINE_Y + 5, class: 'sch-target-label', 'text-anchor': 'middle' }, '★'));
   }
 }

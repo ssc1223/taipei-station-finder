@@ -1,5 +1,5 @@
 // 網路優先、失敗時用快取（離線時仍可開啟上次看過的資料）
-const CACHE = 'taipei-mall-finder-v1';
+const CACHE = 'taipei-mall-finder-v2';
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
