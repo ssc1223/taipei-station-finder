@@ -1,0 +1,525 @@
+{
+  "nodes": [
+    {
+      "id": "seg01",
+      "type": "segment",
+      "label": "Y1／Y2U 一帶（台北車站端）",
+      "x": 0,
+      "exits": [
+        "Y1",
+        "Y2U"
+      ],
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18",
+      "note": "x 為自台北車站端起算的估計距離（公尺），依出口順序與官網廣場圖推估"
+    },
+    {
+      "id": "Y1",
+      "type": "exit",
+      "label": "Y1 出口",
+      "side": "north",
+      "ground": "臺北轉運站、中山地下街、中山北路",
+      "segment": "seg01",
+      "x": 0,
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "Y2U",
+      "type": "exit",
+      "label": "Y2U 出口",
+      "side": "south",
+      "ground": "捷運台北車站 M1（共用樓梯；現場標示混用 Y2／Y2U）",
+      "segment": "seg01",
+      "x": 0,
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "seg02",
+      "type": "segment",
+      "label": "Y3／Y4 一帶（京站／12號廣場一帶）",
+      "x": 63,
+      "exits": [
+        "Y3",
+        "Y4"
+      ],
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18",
+      "note": "x 為自台北車站端起算的估計距離（公尺），依出口順序與官網廣場圖推估"
+    },
+    {
+      "id": "Y3",
+      "type": "exit",
+      "label": "Y3 出口",
+      "side": "north",
+      "ground": "臺北轉運站、京站",
+      "segment": "seg02",
+      "x": 63,
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "Y4",
+      "type": "exit",
+      "label": "Y4 出口",
+      "side": "south",
+      "ground": "台鐵／高鐵 北一門",
+      "segment": "seg02",
+      "x": 63,
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "seg03",
+      "type": "segment",
+      "label": "Y5／Y6 一帶（承德路口）",
+      "x": 127,
+      "exits": [
+        "Y5",
+        "Y6"
+      ],
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18",
+      "note": "x 為自台北車站端起算的估計距離（公尺），依出口順序與官網廣場圖推估"
+    },
+    {
+      "id": "Y5",
+      "type": "exit",
+      "label": "Y5 出口",
+      "side": "north",
+      "ground": "承德路單號、臺北轉運站、京站",
+      "segment": "seg03",
+      "x": 127,
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "Y6",
+      "type": "exit",
+      "label": "Y6 出口",
+      "side": "south",
+      "ground": "台鐵／高鐵 北二門",
+      "segment": "seg03",
+      "x": 127,
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "seg04",
+      "type": "segment",
+      "label": "Y7／Y8 一帶（承德路）",
+      "x": 190,
+      "exits": [
+        "Y7",
+        "Y8"
+      ],
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18",
+      "note": "x 為自台北車站端起算的估計距離（公尺），依出口順序與官網廣場圖推估"
+    },
+    {
+      "id": "Y7",
+      "type": "exit",
+      "label": "Y7 出口",
+      "side": "north",
+      "ground": "承德路雙號",
+      "segment": "seg04",
+      "x": 190,
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "Y8",
+      "type": "exit",
+      "label": "Y8 出口",
+      "side": "south",
+      "ground": "台鐵／高鐵 北三門、承德路",
+      "segment": "seg04",
+      "x": 190,
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "seg05",
+      "type": "segment",
+      "label": "Y9／Y10 一帶（太原路11巷）",
+      "x": 254,
+      "exits": [
+        "Y9",
+        "Y10"
+      ],
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18",
+      "note": "x 為自台北車站端起算的估計距離（公尺），依出口順序與官網廣場圖推估"
+    },
+    {
+      "id": "Y9",
+      "type": "exit",
+      "label": "Y9 出口",
+      "side": "north",
+      "ground": "太原路11巷、皇翔台北",
+      "segment": "seg05",
+      "x": 254,
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "Y10",
+      "type": "exit",
+      "label": "Y10 出口",
+      "side": "south",
+      "ground": "台鐵／高鐵 西區停車場",
+      "segment": "seg05",
+      "x": 254,
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "seg06",
+      "type": "segment",
+      "label": "Y11／Y12 一帶（太原路11巷／館前路）",
+      "x": 317,
+      "exits": [
+        "Y11",
+        "Y12"
+      ],
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18",
+      "note": "x 為自台北車站端起算的估計距離（公尺），依出口順序與官網廣場圖推估"
+    },
+    {
+      "id": "Y11",
+      "type": "exit",
+      "label": "Y11 出口",
+      "side": "north",
+      "ground": "太原路11巷",
+      "segment": "seg06",
+      "x": 317,
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "Y12",
+      "type": "exit",
+      "label": "Y12 出口",
+      "side": "south",
+      "ground": "館前路",
+      "segment": "seg06",
+      "x": 317,
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "seg07",
+      "type": "segment",
+      "label": "Y13／Y12U／Y16U 一帶（太原路／華陰街）",
+      "x": 381,
+      "exits": [
+        "Y13",
+        "Y12U",
+        "Y16U"
+      ],
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18",
+      "note": "x 為自台北車站端起算的估計距離（公尺），依出口順序與官網廣場圖推估"
+    },
+    {
+      "id": "Y13",
+      "type": "exit",
+      "label": "Y13 出口",
+      "side": "north",
+      "ground": "太原路、華陰街",
+      "segment": "seg07",
+      "x": 381,
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "Y12U",
+      "type": "exit",
+      "label": "Y12U 出口",
+      "side": "south",
+      "ground": "台鐵西區地下停車場、機捷台北車站東側 B1M 入口",
+      "segment": "seg07",
+      "x": 381,
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "Y16U",
+      "type": "exit",
+      "label": "Y16U 出口",
+      "side": "south",
+      "ground": "機場捷運、台北雙星",
+      "segment": "seg07",
+      "x": 412,
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "seg08",
+      "type": "segment",
+      "label": "Y15／Y18 一帶（6號廣場一帶）",
+      "x": 444,
+      "exits": [
+        "Y15",
+        "Y18"
+      ],
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18",
+      "note": "x 為自台北車站端起算的估計距離（公尺），依出口順序與官網廣場圖推估"
+    },
+    {
+      "id": "Y15",
+      "type": "exit",
+      "label": "Y15 出口",
+      "side": "north",
+      "ground": "太原路、華陰街",
+      "segment": "seg08",
+      "x": 444,
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "Y18",
+      "type": "exit",
+      "label": "Y18 出口",
+      "side": "south",
+      "ground": "機場捷運、台北雙星（維基照片顯示 2023-07 曾關閉）",
+      "segment": "seg08",
+      "x": 444,
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "seg09",
+      "type": "segment",
+      "label": "Y17／Y20U 一帶（5號廣場一帶）",
+      "x": 508,
+      "exits": [
+        "Y17",
+        "Y20U"
+      ],
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18",
+      "note": "x 為自台北車站端起算的估計距離（公尺），依出口順序與官網廣場圖推估"
+    },
+    {
+      "id": "Y17",
+      "type": "exit",
+      "label": "Y17 出口",
+      "side": "north",
+      "ground": "重慶北路單號、華陰街",
+      "segment": "seg09",
+      "x": 508,
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "Y20U",
+      "type": "exit",
+      "label": "Y20U 出口",
+      "side": "south",
+      "ground": "機場捷運、台北雙星、重慶南路",
+      "segment": "seg09",
+      "x": 508,
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "seg10",
+      "type": "segment",
+      "label": "Y19／Y22 一帶（4號廣場一帶）",
+      "x": 571,
+      "exits": [
+        "Y19",
+        "Y22"
+      ],
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18",
+      "note": "x 為自台北車站端起算的估計距離（公尺），依出口順序與官網廣場圖推估"
+    },
+    {
+      "id": "Y19",
+      "type": "exit",
+      "label": "Y19 出口",
+      "side": "north",
+      "ground": "重慶北路雙號",
+      "segment": "seg10",
+      "x": 571,
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "Y22",
+      "type": "exit",
+      "label": "Y22 出口",
+      "side": "south",
+      "ground": "機場捷運、鐵路警察局、重慶南路",
+      "segment": "seg10",
+      "x": 571,
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "seg11",
+      "type": "segment",
+      "label": "Y21／Y24U 一帶（3號廣場一帶）",
+      "x": 635,
+      "exits": [
+        "Y21",
+        "Y24U"
+      ],
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18",
+      "note": "x 為自台北車站端起算的估計距離（公尺），依出口順序與官網廣場圖推估"
+    },
+    {
+      "id": "Y21",
+      "type": "exit",
+      "label": "Y21 出口",
+      "side": "north",
+      "ground": "延平北路單號",
+      "segment": "seg11",
+      "x": 635,
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "Y24U",
+      "type": "exit",
+      "label": "Y24U 出口",
+      "side": "south",
+      "ground": "機場捷運、北門、延平南路、博愛路、北門郵局",
+      "segment": "seg11",
+      "x": 635,
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "seg12",
+      "type": "segment",
+      "label": "Y23／Y26 一帶（延平北路以西）",
+      "x": 698,
+      "exits": [
+        "Y23",
+        "Y26"
+      ],
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18",
+      "note": "x 為自台北車站端起算的估計距離（公尺），依出口順序與官網廣場圖推估"
+    },
+    {
+      "id": "Y23",
+      "type": "exit",
+      "label": "Y23 出口",
+      "side": "north",
+      "ground": "（維基未載明地面位置）",
+      "segment": "seg12",
+      "x": 698,
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "Y26",
+      "type": "exit",
+      "label": "Y26 出口",
+      "side": "south",
+      "ground": "台鐵舊舍",
+      "segment": "seg12",
+      "x": 698,
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "seg13",
+      "type": "segment",
+      "label": "Y25／Y27／Y28 一帶（北門端／1號廣場）",
+      "x": 800,
+      "exits": [
+        "Y25",
+        "Y27",
+        "Y28"
+      ],
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18",
+      "note": "x 為自台北車站端起算的估計距離（公尺），依出口順序與官網廣場圖推估"
+    },
+    {
+      "id": "Y25",
+      "type": "exit",
+      "label": "Y25 出口",
+      "side": "north",
+      "ground": "塔城街、關務署",
+      "segment": "seg13",
+      "x": 800,
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "Y27",
+      "type": "exit",
+      "label": "Y27 出口",
+      "side": "north",
+      "ground": "塔城街、關務署",
+      "segment": "seg13",
+      "x": 800,
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "Y28",
+      "type": "exit",
+      "label": "Y28 出口",
+      "side": "south",
+      "ground": "塔城街、捷運北門站、機捷西側 B2M 入口",
+      "segment": "seg13",
+      "x": 800,
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "c-mrt-taipei",
+      "type": "connector",
+      "label": "捷運台北車站（淡水信義線／板南線）",
+      "sourceUrl": "http://www.taipeimall.com.tw/qa/home/traffic",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "c-zhongshan",
+      "type": "connector",
+      "label": "中山地下街",
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "c-qsquare",
+      "type": "connector",
+      "label": "京站／臺北轉運站",
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "c-tra-hsr",
+      "type": "connector",
+      "label": "台鐵／高鐵 台北車站",
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "c-airport",
+      "type": "connector",
+      "label": "機場捷運台北車站",
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18"
+    },
+    {
+      "id": "c-beimen",
+      "type": "connector",
+      "label": "捷運北門站（松山新店線）",
+      "sourceUrl": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97",
+      "checkedAt": "2026-12-18"
+    }
+  ]
+}

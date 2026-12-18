@@ -1,0 +1,354 @@
+{
+  "edges": [
+    {
+      "from": "Y1",
+      "to": "seg01",
+      "distance": 10,
+      "kind": "stairs",
+      "note": "出入口樓梯／通道"
+    },
+    {
+      "from": "Y2U",
+      "to": "seg01",
+      "distance": 10,
+      "kind": "stairs",
+      "note": "出入口樓梯／通道"
+    },
+    {
+      "from": "Y3",
+      "to": "seg02",
+      "distance": 10,
+      "kind": "stairs",
+      "note": "出入口樓梯／通道"
+    },
+    {
+      "from": "Y4",
+      "to": "seg02",
+      "distance": 10,
+      "kind": "stairs",
+      "note": "出入口樓梯／通道"
+    },
+    {
+      "from": "Y5",
+      "to": "seg03",
+      "distance": 10,
+      "kind": "stairs",
+      "note": "出入口樓梯／通道"
+    },
+    {
+      "from": "Y6",
+      "to": "seg03",
+      "distance": 10,
+      "kind": "stairs",
+      "note": "出入口樓梯／通道"
+    },
+    {
+      "from": "Y7",
+      "to": "seg04",
+      "distance": 10,
+      "kind": "stairs",
+      "note": "出入口樓梯／通道"
+    },
+    {
+      "from": "Y8",
+      "to": "seg04",
+      "distance": 10,
+      "kind": "stairs",
+      "note": "出入口樓梯／通道"
+    },
+    {
+      "from": "Y9",
+      "to": "seg05",
+      "distance": 10,
+      "kind": "stairs",
+      "note": "出入口樓梯／通道"
+    },
+    {
+      "from": "Y10",
+      "to": "seg05",
+      "distance": 10,
+      "kind": "stairs",
+      "note": "出入口樓梯／通道"
+    },
+    {
+      "from": "Y11",
+      "to": "seg06",
+      "distance": 10,
+      "kind": "stairs",
+      "note": "出入口樓梯／通道"
+    },
+    {
+      "from": "Y12",
+      "to": "seg06",
+      "distance": 10,
+      "kind": "stairs",
+      "note": "出入口樓梯／通道"
+    },
+    {
+      "from": "Y13",
+      "to": "seg07",
+      "distance": 10,
+      "kind": "stairs",
+      "note": "出入口樓梯／通道"
+    },
+    {
+      "from": "Y12U",
+      "to": "seg07",
+      "distance": 10,
+      "kind": "stairs",
+      "note": "出入口樓梯／通道"
+    },
+    {
+      "from": "Y16U",
+      "to": "seg07",
+      "distance": 10,
+      "kind": "stairs",
+      "note": "出入口樓梯／通道"
+    },
+    {
+      "from": "Y15",
+      "to": "seg08",
+      "distance": 10,
+      "kind": "stairs",
+      "note": "出入口樓梯／通道"
+    },
+    {
+      "from": "Y18",
+      "to": "seg08",
+      "distance": 10,
+      "kind": "stairs",
+      "note": "出入口樓梯／通道"
+    },
+    {
+      "from": "Y17",
+      "to": "seg09",
+      "distance": 10,
+      "kind": "stairs",
+      "note": "出入口樓梯／通道"
+    },
+    {
+      "from": "Y20U",
+      "to": "seg09",
+      "distance": 10,
+      "kind": "stairs",
+      "note": "出入口樓梯／通道"
+    },
+    {
+      "from": "Y19",
+      "to": "seg10",
+      "distance": 10,
+      "kind": "stairs",
+      "note": "出入口樓梯／通道"
+    },
+    {
+      "from": "Y22",
+      "to": "seg10",
+      "distance": 10,
+      "kind": "stairs",
+      "note": "出入口樓梯／通道"
+    },
+    {
+      "from": "Y21",
+      "to": "seg11",
+      "distance": 10,
+      "kind": "stairs",
+      "note": "出入口樓梯／通道"
+    },
+    {
+      "from": "Y24U",
+      "to": "seg11",
+      "distance": 10,
+      "kind": "stairs",
+      "note": "出入口樓梯／通道"
+    },
+    {
+      "from": "Y23",
+      "to": "seg12",
+      "distance": 10,
+      "kind": "stairs",
+      "note": "出入口樓梯／通道"
+    },
+    {
+      "from": "Y26",
+      "to": "seg12",
+      "distance": 10,
+      "kind": "stairs",
+      "note": "出入口樓梯／通道"
+    },
+    {
+      "from": "Y25",
+      "to": "seg13",
+      "distance": 10,
+      "kind": "stairs",
+      "note": "出入口樓梯／通道"
+    },
+    {
+      "from": "Y27",
+      "to": "seg13",
+      "distance": 10,
+      "kind": "stairs",
+      "note": "出入口樓梯／通道"
+    },
+    {
+      "from": "Y28",
+      "to": "seg13",
+      "distance": 10,
+      "kind": "stairs",
+      "note": "出入口樓梯／通道"
+    },
+    {
+      "from": "seg01",
+      "to": "seg02",
+      "distance": 63,
+      "kind": "corridor",
+      "note": "主通道（距離為估計）"
+    },
+    {
+      "from": "seg02",
+      "to": "seg03",
+      "distance": 64,
+      "kind": "corridor",
+      "note": "主通道（距離為估計）"
+    },
+    {
+      "from": "seg03",
+      "to": "seg04",
+      "distance": 63,
+      "kind": "corridor",
+      "note": "主通道（距離為估計）"
+    },
+    {
+      "from": "seg04",
+      "to": "seg05",
+      "distance": 64,
+      "kind": "corridor",
+      "note": "主通道（距離為估計）"
+    },
+    {
+      "from": "seg05",
+      "to": "seg06",
+      "distance": 63,
+      "kind": "corridor",
+      "note": "主通道（距離為估計）"
+    },
+    {
+      "from": "seg06",
+      "to": "seg07",
+      "distance": 64,
+      "kind": "corridor",
+      "note": "主通道（距離為估計）"
+    },
+    {
+      "from": "seg07",
+      "to": "seg08",
+      "distance": 63,
+      "kind": "corridor",
+      "note": "主通道（距離為估計）"
+    },
+    {
+      "from": "seg08",
+      "to": "seg09",
+      "distance": 64,
+      "kind": "corridor",
+      "note": "主通道（距離為估計）"
+    },
+    {
+      "from": "seg09",
+      "to": "seg10",
+      "distance": 63,
+      "kind": "corridor",
+      "note": "主通道（距離為估計）"
+    },
+    {
+      "from": "seg10",
+      "to": "seg11",
+      "distance": 64,
+      "kind": "corridor",
+      "note": "主通道（距離為估計）"
+    },
+    {
+      "from": "seg11",
+      "to": "seg12",
+      "distance": 63,
+      "kind": "corridor",
+      "note": "主通道（距離為估計）"
+    },
+    {
+      "from": "seg12",
+      "to": "seg13",
+      "distance": 102,
+      "kind": "corridor",
+      "note": "主通道（距離為估計）"
+    },
+    {
+      "from": "c-mrt-taipei",
+      "to": "Y2U",
+      "distance": 60,
+      "kind": "connector",
+      "note": "連通通道（距離為估計）"
+    },
+    {
+      "from": "c-zhongshan",
+      "to": "Y1",
+      "distance": 40,
+      "kind": "connector",
+      "note": "連通通道（距離為估計）"
+    },
+    {
+      "from": "c-qsquare",
+      "to": "Y3",
+      "distance": 30,
+      "kind": "connector",
+      "note": "連通通道（距離為估計）"
+    },
+    {
+      "from": "c-qsquare",
+      "to": "Y5",
+      "distance": 30,
+      "kind": "connector",
+      "note": "連通通道（距離為估計）"
+    },
+    {
+      "from": "c-tra-hsr",
+      "to": "Y4",
+      "distance": 50,
+      "kind": "connector",
+      "note": "連通通道（距離為估計）"
+    },
+    {
+      "from": "c-tra-hsr",
+      "to": "Y6",
+      "distance": 50,
+      "kind": "connector",
+      "note": "連通通道（距離為估計）"
+    },
+    {
+      "from": "c-tra-hsr",
+      "to": "Y8",
+      "distance": 50,
+      "kind": "connector",
+      "note": "連通通道（距離為估計）"
+    },
+    {
+      "from": "c-airport",
+      "to": "Y12U",
+      "distance": 80,
+      "kind": "connector",
+      "note": "連通通道（距離為估計）"
+    },
+    {
+      "from": "c-airport",
+      "to": "Y28",
+      "distance": 80,
+      "kind": "connector",
+      "note": "連通通道（距離為估計）"
+    },
+    {
+      "from": "c-beimen",
+      "to": "Y28",
+      "distance": 40,
+      "kind": "connector",
+      "note": "連通通道（距離為估計）"
+    }
+  ]
+}

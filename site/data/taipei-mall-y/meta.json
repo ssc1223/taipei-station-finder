@@ -1,0 +1,34 @@
+{
+  "id": "taipei-mall-y",
+  "name": "台北地下街（Y 區）",
+  "lengthMeters": 825,
+  "directions": {
+    "west": "往北門方向",
+    "east": "往台北車站方向"
+  },
+  "sides": {
+    "north": "北側（單號出口）",
+    "south": "南側（雙號出口）"
+  },
+  "checkedAt": "2026-12-18",
+  "disclaimer": "資料來自網路公開來源，未經實地驗證，可能已異動。距離與店家位置多為推估，請以現場指標為準。",
+  "sources": [
+    {
+      "label": "台北地下街官網・商店導覽（店名、店號、分區）",
+      "url": "http://www.taipeimall.com.tw/qa/home/shop_list"
+    },
+    {
+      "label": "台北地下街官網・廣場介紹（廣場規劃圖：店號與出口相對位置）",
+      "url": "http://www.taipeimall.com.tw/qa/home/place"
+    },
+    {
+      "label": "維基百科・台北地下街（出入口編號與地面位置）",
+      "url": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%8C%97%E5%9C%B0%E4%B8%8B%E8%A1%97"
+    },
+    {
+      "label": "台北地下街官網・交通資訊",
+      "url": "http://www.taipeimall.com.tw/qa/home/traffic"
+    }
+  ],
+  "issueRepo": "ssc1223/taipei-station-finder"
+}
